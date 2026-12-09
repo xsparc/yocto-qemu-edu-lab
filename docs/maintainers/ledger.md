@@ -19,4 +19,5 @@ SPDX-License-Identifier: MIT
 | A006 | M6 | Done | Provider-neutral lab diagnostics | A005 | Squash-merged through pull request #11 as `b569199` |
 | A008 | M7 | Done | SPDX 3 image-composition evidence | A006 | Squash-merged through pull request #12 as `00ad952` |
 | A009 | M8 | Done | Isolated direct-eSDK application iteration | A008 | Squash-merged through pull request #14 as `4dd8c79` |
-| A010 | M9 | In Progress | Verifiable public-repository trust boundary | A009 | Authorize push and draft PR for the reviewed local candidate; hosted checks and live settings remain separate gates |
+| A010 | M9 | Blocked | Source merged in PR17; live settings still differ from policy | A009 | Separately authorize the documented settings transaction or revise policy |
+| A011 | M9.1 | In Progress | Assert actual PCI diagnostic readbacks and interrupt completion | A009 | Native shell regression, hosted metadata and independent review |

@@ -97,7 +97,8 @@ class RepositoryTrustTests(unittest.TestCase):
             (ROOT / "docs/maintainers/tasks.toml").read_text(encoding="utf-8")
         )
         task = next(item for item in state["tasks"] if item["id"] == "A010")
-        self.assertEqual("In Progress", task["status"])
+        self.assertEqual("Blocked", task["status"])
+        self.assertIn("live-settings transaction", task["blocked_reason"])
         self.assertEqual("M9", task["milestone"])
         self.assertIn("explicitly approved A010/M9", task["approval"])
         decisions = (ROOT / "docs/maintainers/decisions.md").read_text(

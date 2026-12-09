@@ -5,6 +5,21 @@ SPDX-License-Identifier: MIT
 
 # Project context
 
+## Current sweep, 2026-12-09
+
+A011/M9.1 is the active bounded maintenance slice: make the existing PCI guest
+diagnostic fail on incorrect readbacks and IRQ completion. The owner authorized
+autonomous implementation, verification and a Draft PR. It depends on completed
+A009 runtime infrastructure, not A010's external repository-administration gate.
+
+A010 source was merged in PR17 as `d613896`; the old handoff below is historical.
+Read-only GitHub inspection still finds merge/rebase enabled, branch deletion
+disabled, all Actions allowed and SHA pinning disabled. A010 is Blocked pending
+separate authorization for the documented settings transaction or policy change.
+This run has not changed live settings or relabeled historical review evidence.
+
+## Historical handoff
+
 - Active task: A010/M9, the approved verifiable repository-trust boundary.
   Local policy, evaluator, schema, tests, CI-contract, security-contact, and
   documentation work is authorized. Live GitHub settings, push, pull-request

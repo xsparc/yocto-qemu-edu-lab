@@ -246,6 +246,13 @@ length=64 result=passed
 All EDU driver checks completed.
 ```
 
+The success banner now requires matching readbacks and completion evidence,
+including exact quiet-lab IRQ deltas. Use one bound EDU device with no concurrent
+diagnostic client. Incorrect liveness, factorial or DMA output returns failure
+instead of printing apparent success; missing I/O and multiple devices also fail.
+See the [guest contract](docs/guest-interface.md) and
+[diagnostic regression evidence](docs/research/2026-12-09-guest-diagnostic.md).
+
 Also inspect the system manually:
 
 ```bash

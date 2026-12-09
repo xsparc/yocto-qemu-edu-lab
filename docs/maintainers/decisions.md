@@ -347,3 +347,26 @@ SPDX-License-Identifier: MIT
   Fast job ID changes, another forge must be supported, or a protected release
   workflow gains its own provenance requirements. Preserve schema-1 readers or
   version the contract explicitly.
+
+## D-021: Assert the PCI diagnostic's observed results
+
+- Date: 2026-12-09
+- Status: accepted for the bounded A011 maintenance slice under the owner's
+  autonomous development and Draft PR request.
+- Decision: retain the existing PCI guest ABI and fixed inputs while checking
+  identity, liveness, factorial, DMA result, and exact interrupt completion.
+  Reject ambiguous device selection before writes and require exclusive use of
+  one quiescent device for the diagnostic run.
+- Reason: displaying a failed device result followed by a success banner is a
+  false positive in a core learner workflow. Repairing that path takes priority
+  over another device or generic report surface.
+- Verification: execute the shipped shell logic against a modeled sysfs
+  boundary, including successful MSI/INTx and failed readback/I/O cases. Keep
+  actual kernel, emulator and full-image qualification distinct from this
+  host test. Earlier runtime evidence remains bound to its original revision.
+- Relationship: A010 source was merged; live policy drift remains blocked on
+  a separate settings decision. A011 changes no live repository setting and
+  requires no A010 administration prerequisite.
+- Rollback: revert the focused command, tests and associated documentation.
+  A failed run may already have issued earlier diagnostic writes; there is no
+  transaction or automatic device-state rollback claim.

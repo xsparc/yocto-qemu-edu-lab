@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "5e982a3cdc0637f71311218b27bcb146d60447fc",
+  "scanned_at": "2026-12-09",
+  "coverage": ["PCI guest learning workflow", "existing driver and test contracts", "QEMU EDU device specification", "GitHub repository trust settings", "native roadmap and delivery evidence"],
+  "findings": [
+    {
+      "finding": "The guest command displays device values without asserting them, allowing failed readbacks to precede its success banner.",
+      "source_event_date": null,
+      "citations": ["https://github.com/xsparc/yocto-qemu-edu-lab/blob/5e982a3cdc0637f71311218b27bcb146d60447fc/meta-qemu-edu/recipes-support/qemu-edu-tools/files/qemu-edu-test", "https://www.qemu.org/docs/master/specs/edu.html"],
+      "confidence": "high",
+      "relevance": "core learner diagnostic and shell exit semantics",
+      "direction_alignment": "retains the documented PCI ABI and teaching scope",
+      "opportunity_or_risk": "eliminate false success while preserving explicit real-QEMU evidence limits",
+      "engineering_cost": "bounded shell change, host integration regressions and documentation",
+      "disposition": "adopt",
+      "roadmap_delta": "A011/M9.1 guest diagnostic result assertions",
+      "verification_needed": "MSI and INTx modeled success; value, count, status, discovery and I/O failures; native repository, static, schema, licensing and metadata gates"
+    },
+    {
+      "finding": "A010 source is merged, but read-only live observations still differ from the desired merge and Actions settings.",
+      "source_event_date": "2026-12-09",
+      "citations": ["https://github.com/xsparc/yocto-qemu-edu-lab/pull/17", "https://docs.github.com/en/rest/actions/permissions"],
+      "confidence": "high for the observation; settings may change later",
+      "relevance": "accurate task state and separate repository-administration authority",
+      "direction_alignment": "preserves verifiable repository trust without claiming source implies live enforcement",
+      "opportunity_or_risk": "an unqualified source-complete claim would hide unfinished live controls",
+      "engineering_cost": "separate authorized settings transaction, rollback and readback",
+      "disposition": "monitor",
+      "roadmap_delta": "mark A010 blocked on an owner administration decision; retain historical evidence",
+      "verification_needed": "authorize the documented settings transaction or revise desired policy; re-read all policy fields after any separately authorized change"
+    }
+  ],
+  "overall_recommendation": "Deliver the bounded A011 diagnostic repair independently of live settings administration. The current QEMU documentation is contextual; the tracked driver contract governs exact expected values.",
+  "evidence_gaps": ["Host fixtures do not qualify actual MMIO, interrupt controllers or DMA.", "No new full Yocto image, OEQA or QEMU runtime qualification is claimed.", "Independent final review remains open.", "Live repository settings were observed, not changed."]
+}

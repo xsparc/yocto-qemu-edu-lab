@@ -3,6 +3,38 @@
 
 set -eu
 
+[ "$#" -eq 0 ] || {
+    echo "usage: qemu-edu-test" >&2
+    exit 2
+}
+
+fail() {
+    echo "EDU check failed: $*" >&2
+    exit 1
+}
+
+expect() {
+    [ "$2" = "$3" ] || fail "$1: expected '$3', got '$2'"
+}
+
+irq_count() {
+    count=$(cat "$DEVICE/irq_count") || return 1
+    case "$count" in
+        ''|*[!0-9]*) fail "invalid interrupt count" ;;
+    esac
+    # Kernel atomic_t counts are signed 32-bit. Leave room for two DMA IRQs.
+    [ "${#count}" -le 10 ] && [ "$count" -le 2147483645 ] || fail "interrupt counter needs a fresh binding"
+    printf '%s\n' "$count"
+}
+
+expect_irqs() {
+    after=$(irq_count)
+    expect "$1 interrupt count" "$after" "$((before + $2))"
+    status=$(cat "$DEVICE/last_irq_status")
+    expect "$1 interrupt status" "$status" "$3"
+    printf 'interrupts after: %s; last IRQ status: %s\n' "$after" "$status"
+}
+
 DRIVER_DIR=/sys/bus/pci/drivers/qemu_edu
 DEVICE=
 
@@ -14,8 +46,8 @@ fi
 
 for candidate in "$DRIVER_DIR"/*:*; do
     if [ -L "$candidate" ]; then
+        [ -z "$DEVICE" ] || fail "multiple EDU PCI devices are bound; use an isolated one-device lab"
         DEVICE=$candidate
-        break
     fi
 done
 
@@ -31,29 +63,38 @@ echo "sysfs device: $DEVICE"
 echo
 
 echo "== Identification register =="
-cat "$DEVICE/identification"
+identification=$(cat "$DEVICE/identification")
+expect identification "$identification" 0x010000ed
+printf '%s\n' "$identification"
+mode=$(cat "$DEVICE/interrupt_mode")
+case "$mode" in msi|intx) ;; *) fail "invalid resolved interrupt mode" ;; esac
+dma_mask=$(cat "$DEVICE/dma_mask_bits")
+dma_buffer=$(cat "$DEVICE/dma_buffer_size")
+expect "DMA mask" "$dma_mask" 28
+expect "DMA buffer" "$dma_buffer" 4096
 echo
 
 echo "== MMIO liveness/inversion test =="
 echo 0x12345678 > "$DEVICE/liveness"
-cat "$DEVICE/liveness"
+liveness=$(cat "$DEVICE/liveness")
+expect liveness "$liveness" 'input=0x12345678 result=0xedcba987 expected=0xedcba987'
+printf '%s\n' "$liveness"
 echo
 
 echo "== Explicit interrupt test =="
-printf 'interrupts before: '
-cat "$DEVICE/irq_count"
+before=$(irq_count)
+printf 'interrupts before: %s\n' "$before"
 echo 0x400 > "$DEVICE/trigger_irq"
-printf 'interrupts after:  '
-cat "$DEVICE/irq_count"
-printf 'last IRQ status:   '
-cat "$DEVICE/last_irq_status"
+expect_irqs explicit 1 0x00000400
 echo
 
 echo "== Asynchronous factorial + interrupt =="
+before=$(irq_count)
 echo 5 > "$DEVICE/factorial"
-cat "$DEVICE/factorial"
-printf 'interrupts total:  '
-cat "$DEVICE/irq_count"
+factorial=$(cat "$DEVICE/factorial")
+expect factorial "$factorial" '5! = 120'
+printf '%s\n' "$factorial"
+expect_irqs factorial 1 0x00000001
 echo
 
 echo "== Bounded coherent DMA round trip =="
@@ -61,12 +102,12 @@ printf 'DMA mask bits:    '
 cat "$DEVICE/dma_mask_bits"
 printf 'DMA buffer bytes: '
 cat "$DEVICE/dma_buffer_size"
+before=$(irq_count)
 echo 64 > "$DEVICE/dma_roundtrip"
-cat "$DEVICE/dma_roundtrip"
-printf 'interrupts total: '
-cat "$DEVICE/irq_count"
-printf 'last IRQ status:  '
-cat "$DEVICE/last_irq_status"
+dma=$(cat "$DEVICE/dma_roundtrip")
+expect DMA "$dma" 'length=64 result=passed'
+printf '%s\n' "$dma"
+expect_irqs DMA 2 0x00000100
 echo
 
 echo "All EDU driver checks completed."
