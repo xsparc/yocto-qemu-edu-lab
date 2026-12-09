@@ -3,7 +3,7 @@
 
 schema_version = 1
 task_id_prefix = "A"
-updated_on = "2026-08-19"
+updated_on = "2026-12-09"
 
 [[tasks]]
 id = "A000"
@@ -600,7 +600,7 @@ result = "Implemented, qualified on both supported labs, independently reviewed,
 
 [[tasks]]
 id = "A010"
-status = "In Progress"
+status = "Blocked"
 milestone = "M9"
 title = "Establish a verifiable repository-trust boundary"
 outcome = "Maintain a closed, reviewable repository policy and deterministic evidence contract for the public GitHub settings that protect source, checks, dependencies, and vulnerability reporting."
@@ -654,4 +654,24 @@ review_evidence = [
   "Final documentation review approved the exact head with no P0-P3 findings. Public and maintainer documentation matches the commands, closed event and evidence contracts, field-complete rollout, rollback, evidence limits, provider-neutral direction, open hosted/live gates, and 0.9.0-dev identity. Local links and public-tree hygiene passed with no private automation scaffolding, private path, assistant attribution, vendor attribution, or generated-by claim.",
   "Final independent-diff review treated the complete 26-path baseline delta as untrusted and approved exact head 39e6562dd143b7317f97efc17ea17285a18fbe94 with no P0-P3 findings. It reproduced the 361-test and 52-test results, all native validators, checksum and whitespace gates, supplemental locked-version schema oracles, twenty full-policy and six CI boolean/integer substitutions, trigger and YAML boundaries, fixed-path behavior, evidence semantics, licensing annotations, and public-tree hygiene. Docker REUSE, native Linux no-follow execution, hosted checks, and live settings remain open external gates.",
 ]
-result = "Local A010 implementation and all required exact-head reviews are complete at 39e6562dd143b7317f97efc17ea17285a18fbe94. Push, draft pull request, hosted checks, live settings, sanitized live evidence, rollback rehearsal, merge, tag, release, and publication remain open and separately authorized."
+result = "The local source implementation was subsequently merged through PR17 as d613896. Read-only review on 2026-12-09 confirms live drift: merge and rebase are enabled, automatic branch deletion is disabled, Actions allows all actions and does not require SHA pinning. A010 remains blocked on a separately authorized repository-administration transaction, re-read and rollback rehearsal. No live setting was changed. Earlier exact-head reviews remain historical evidence."
+blocked_reason = "Owner decision needed to authorize the documented live-settings transaction or explicitly revise the desired policy; the development sweep does not grant repository-administration authority."
+
+[[tasks]]
+id = "A011"
+status = "In Progress"
+milestone = "M9.1"
+title = "Make the PCI guest diagnostic assert its observed results"
+outcome = "Learners receive a failing exit when device readbacks or IRQ completion contradict the documented PCI contract."
+scope = ["Reject ambiguous multi-device discovery and unexpected command arguments before mutation.", "Assert identity, resolved interrupt mode, DMA mask/buffer, liveness, factorial, completion counts/status and DMA result using the existing guest ABI.", "Execute the shipped shell logic against a modeled sysfs fixture with positive, mismatch, missing-I/O and discovery regressions.", "Document exclusive diagnostic ownership, evidence limits, rollback and the separate A010 administration blocker."]
+non_scope = ["No kernel, emulator, source-lock, manifest, runtime evidence schema or image package changes.", "No alternate sysfs-root interface in the packaged tool, full image/runtime qualification, live GitHub settings, release or merge."]
+acceptance_criteria = ["Correct MSI and INTx modeled runs succeed and write only the expected four inputs.", "Wrong identity, liveness, factorial, DMA result, IRQ counts/status, missing reads/writes and ambiguous discovery fail without the success banner.", "Existing full repository, schema, licensing, shell/static, checksum and relevant metadata gates pass; skipped native Linux and unexecuted QEMU qualification are explicit.", "Documentation and current task state reflect the actual source and hosted evidence without inheriting historical review approval."]
+dependencies = ["A009"]
+risks = ["guest-interface", "false-positive-diagnostics", "concurrent-device-users", "test-model-limitations"]
+validation = ["Full repository checks and schema oracles", "Actual POSIX shell diagnostic regressions with modeled sysfs", "ShellCheck and BitBake metadata CI", "Native direction, licensing, documentation and diff review"]
+approval = "The repository owner requested a complete autonomous development sweep on 2026-12-09, including repository-specific maintenance, verification, isolated branches and one Draft PR per project. This bounded guest diagnostic repair is selected under that authorization. It is independent of A010 live administration. No merge, settings mutation, deployment or release is authorized."
+reviews_required = ["quality", "guest-interface", "licensing", "documentation", "independent-diff"]
+reviews_completed = []
+validation_evidence = ["The complete Windows-visible suite ran 370 tests successfully with 44 expected POSIX/platform skips, including the nine new actual-shell fixtures reserved for native POSIX execution. The partial clone was fully hydrated to satisfy the existing fail-closed Git contract; no verifier was weakened.", "Source-lock, lab, workflow, CI, repository-trust, QEMU static and diagnostics-lock validators passed. Shell syntax, checksum-verified Windows ShellCheck 0.11.0 and actionlint 1.7.12 passed. The new Python test passed Ruff lint/format and mypy body checks.", "All four Draft 2020-12 schema oracles passed using the six locked package versions on Windows. This supplemental run is distinct from the exact Linux wheel-digest and container licensing jobs in hosted CI. Hosted gates, native POSIX execution and independent final review remain open at this source handoff."]
+review_evidence = []
+result = "The bounded diagnostic repair is implemented for Draft PR review. Local supported-platform checks pass; hosted verification, independent final review and any fresh full QEMU qualification remain distinct gates. No new image/runtime artifact is claimed."

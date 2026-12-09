@@ -506,6 +506,19 @@ must restore the pre-change snapshot in reverse order while preserving the
 existing no-bypass default-branch protection. Never weaken the active ruleset
 merely to make a pull request mergeable.
 
+## M9.1 — Assert the guest diagnostic result
+
+The 2026-12-09 autonomous portfolio sweep selects A011 as bounded maintenance.
+`qemu-edu-test` must verify the existing PCI contract rather than print success
+after arbitrary readbacks. Acceptance covers identity, mode, DMA configuration,
+liveness, factorial, exact quiet-lab IRQ increments/status and DMA result, with
+failure/discovery regressions executing the actual shell command against a
+modeled sysfs fixture. This does not change the kernel or hardware ABI. Fresh
+full-image QEMU execution remains a distinct evidence tier.
+
+A010's source was integrated in PR17, but its live-settings acceptance remains
+blocked. A011 has no dependency on changing that external administration state.
+
 ## Horizon — Physical target bridge and course ecosystem
 
 Potential work after evidence from M0–M9:

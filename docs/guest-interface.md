@@ -27,6 +27,17 @@ remains valid if a future lab deliberately adds multi-device coverage.
 
 ## Attributes
 
+The no-argument `qemu-edu-test` demonstration asserts this pinned contract:
+identity, resolved MSI/INTx mode, DMA mask/buffer size, liveness inversion,
+`5! = 120`, and `length=64 result=passed`. It also requires one interrupt for
+the explicit request, one for factorial, and two for DMA with their exact last
+statuses. Run it with exclusive access to one bound EDU device; concurrent
+clients can invalidate the exact counter deltas and cause a diagnostic failure.
+Ambiguous device discovery fails before writes. Correct results exit 0; missing
+or mismatching I/O exits nonzero without the success banner; extra arguments
+exit 2. `lspci` output remains informational. A failed run does not roll back
+already completed guest writes and is not a substitute for the full OEQA suite.
+
 All writes use Linux `kstrtou32()` base-0 parsing: decimal and `0x`-prefixed
 hexadecimal values are accepted, while malformed or out-of-range unsigned
 32-bit values fail with `EINVAL` or `ERANGE` as supplied by the kernel parser.
