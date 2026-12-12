@@ -193,9 +193,21 @@ Removal acknowledges pending state and synchronizes the IRQ before managed
 resources are released. The runtime contract proves two distinct masks,
 unload cleanup, module rebind, and a known-good interrupt after recovery.
 
-`qemu-edu-platform-test identify|status|scratch VALUE|raise MASK` is the bounded
+`qemu-edu-platform-test identify|status|scratch VALUE|raise MASK|exercise` is the bounded
 manual interface. It discovers the single bound device and uses only these
 sysfs files; it does not map `/dev/mem`, `resource0`, or another raw address.
+
+### Scratch-register exercise
+
+Run `qemu-edu-platform-test exercise` with exclusive use of the ARM64 device.
+It checks the device identity and original value, writes zero, all ones and
+both alternating-bit patterns, and compares each readback. Success requires
+verified restoration. On errors or HUP/INT/TERM it attempts restoration.
+Device removal, a hard kill or concurrent access can prevent recovery. Inspect
+`status` after any failure. A missing status attribute now fails the command
+before any partial status is printed. The interrupt poll fails on read errors.
+This is a teaching exercise for the modeled register, with no physical board
+or fresh image qualification implied.
 
 ## Compatibility and security
 

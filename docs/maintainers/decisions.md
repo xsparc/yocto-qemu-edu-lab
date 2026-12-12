@@ -370,3 +370,10 @@ SPDX-License-Identifier: MIT
 - Rollback: revert the focused command, tests and associated documentation.
   A failed run may already have issued earlier diagnostic writes; there is no
   transaction or automatic device-state rollback claim.
+
+## D-022: Preserve ARM64 scratch state
+
+The manual exercise owns only the scratch register for one exclusive run.
+Check the original value before installing an exit handler. Require verified
+restoration before success. A destructive, write-only probe would obscure
+the distinction between testing and changing the learner's state.

@@ -493,3 +493,9 @@ make check
 Fast checks do not replace Linux source/metadata validation, a full image build,
 or QEMU runtime gates. [`docs/ci.md`](docs/ci.md) defines those evidence tiers;
 [`docs/versioning.md`](docs/versioning.md) defines SemVer and Yocto compatibility.
+
+### ARM64 scratch-register exercise
+
+Inside the ARM64 guest, run `qemu-edu-platform-test exercise` as root on a quiet
+device. It verifies four bit patterns and restores the original register value.
+See [guest-interface.md](docs/guest-interface.md) for failure and recovery limits.

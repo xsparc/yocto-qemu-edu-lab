@@ -5,7 +5,13 @@ SPDX-License-Identifier: MIT
 
 # Project context
 
-## Current sweep, 2026-12-09
+## Current work, 2026-12-12
+
+A012 adds an ARM64 exercise with verified restoration under exclusive access.
+A011 merged through PR19 with green hosted checks. Its independent review record
+remains outstanding. No new image or board evidence is claimed.
+
+## Historical sweep, 2026-12-09
 
 A011/M9.1 is the active bounded maintenance slice: make the existing PCI guest
 diagnostic fail on incorrect readbacks and IRQ completion. The owner authorized

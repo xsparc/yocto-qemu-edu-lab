@@ -532,3 +532,8 @@ Potential work after evidence from M0–M9:
 - community-contributed labs that pass the same compatibility and license gates.
 
 These are horizons, not commitments or approved tasks.
+
+## M9.2 — Reversible ARM64 register exercise
+
+A012 adds a repeatable four-pattern exercise with restoration checks.
+Host fixtures cover failure recovery. Full guest qualification remains separate.

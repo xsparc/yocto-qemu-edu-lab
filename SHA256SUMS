@@ -13,7 +13,7 @@ eb1c3030e8cdec589b3a0d6c52c22ae16811f790d63bec1ec490c141fcd67a7a  ./LICENSE
 d9a3a73069243cef01c0c7cf9dc42abed95d4a9b8fb1ba486ce04737699e367b  ./LICENSES/MIT.txt
 2ae1e7167228c29012c27564625cba10eac8ba9f017878b0210062c759a6dbc4  ./MAINTAINERS.md
 0455b176afef1cba2305d686dcafe8b2ed462974224a0cd324303db16dcbaea8  ./Makefile
-e0d71194eda3c9308619226cf3c8c024191264ae239b3aa73de2e4a40cde9e88  ./README.md
+b0765723dedc80ab7203a6f2ee0d9fbef2e124f272335047457e75096a39fe8d  ./README.md
 64bd6ac13e7d77ff0249104d261cc741d691970033e66ba7c05ed3959755f4b3  ./REUSE.toml
 86b206497d6db325134bc0c7c1028f099b3ced337c7a7f2185763f12d32d9cf6  ./SECURITY.md
 b920a0e88e0936c3951d8d8f7e16579eeffaf7dc9af24b356692b13e5b25e488  ./VERSION
@@ -27,15 +27,15 @@ b90a608082f65426254aff46758afc411566c834370ecd0622cba9367be38813  ./config/labs/
 3fab457f380eb84b9c69cf2879c4c41c143ade043fcb5bc6fab8e65541f4ffc7  ./docs/architecture.md
 8b7c121f16adb15ba0a8d4ae624a4a5dcaadf96182434a6441edc6fb1e396f15  ./docs/ci.md
 0ca5868bcb935b39b690f77769dbb7f42db449b358f64870ff037dee8dfa148a  ./docs/diagnostics.md
-6846132d2d8e4b7a5dc46a867140779d4d277e4ba8a962189e22502bc5d777ea  ./docs/guest-interface.md
+5afebedf2c2859963f508f4ae0872f3ac74733d4f1bbfc837a260397af4e128c  ./docs/guest-interface.md
 8ec113f5850ffb33d8cdca161499268c0399084a73d69568efc5644cf2386851  ./docs/licensing.md
 ab3a763550768ff8de2574f4b528fdbf60ad8e8fe24245e80cf52f562c201496  ./docs/maintainers/README.md
 27fd803e63eb03efdce34e776c394f60a6ca79e8c50aaa4bf85cb67bf4bf984b  ./docs/maintainers/config.toml
-cb4b5e20b6c2ea111d3a8c70cc0e1219a8ce7b327932d4a55028378b004f73be  ./docs/maintainers/context.md
-14eb2e3a37030daeb51034fa88417408ae112bed17fb808d9836989bfb567661  ./docs/maintainers/decisions.md
+7484cc63c4050b558f390b2ea9cae356fce87ef1b9a748c06aa102825fcf4915  ./docs/maintainers/context.md
+ae5cfe51ab528fe2ef9fa949b8b2c77577a24eac3020b26b460a87e8cc092fc9  ./docs/maintainers/decisions.md
 65f879644273c7431ccb2f132ea19e67491a5a0b9b948e729b877e4692908d3b  ./docs/maintainers/intake.md
-a65d6f4b483f44e1008e7103759892a65087853633afc6972abb8fe246c70c22  ./docs/maintainers/ledger.md
-7e31d4f5ed5fc05921a77a2decb0b70d3617cf96005a5884938b96179d8ba5d1  ./docs/maintainers/tasks.toml
+aedf205c2d3711de78614559990366bcad3ac7ec45be661d0c5baa61f4a34bc3  ./docs/maintainers/ledger.md
+184c309b690fc04f60ce643a693ac7d22101d866e4bc8eb48b22b31c8b80f739  ./docs/maintainers/tasks.toml
 c86beaf2d7e50e25cf122c898a5d1ef2d481d816a996e8706a6bbe0b4a99707b  ./docs/maintenance-workflow.md
 d87cc671bee02f9c36e284c119d691564021068961de46b5cbfa71a5d6bf20f5  ./docs/mapping-to-real-hardware.md
 d517e2286f57883d6330a69d0d132d75488c48d7f419af067125c8f06dd80604  ./docs/repository-trust.md
@@ -52,7 +52,7 @@ b6a0b2fce6621e571bacd69531f32784e454eb35866b0fa0c350c139603e16b2  ./docs/researc
 6ccf69ae190fa60f19ca5bf6102f1aedd27235fb84b1e392b9be3de4375b3637  ./docs/research/2026-08-30-m9-repository-trust.md
 6fcb21a03c73d1698dbb31a5eebd21f5206b240d40f8d36d55c51b06dacbf0a3  ./docs/research/2026-12-09-guest-diagnostic.json
 96bd7dc9823b3f47736e66f43571d739c598747ed9fa65d524cc3ccb1d8d7167  ./docs/research/2026-12-09-guest-diagnostic.md
-c809e329a3ee8549686511d1f9d06d05859003bf25adac9574d55938c6315ec9  ./docs/roadmap.md
+58e1bc6b57fc83aa265f1883d1a2255f0437dfa5c30ab7998a9b943ad34c0fed  ./docs/roadmap.md
 ce9b78e793fca006d800590b6ec83048cfd66443001bd5154176a81cdb0c49dd  ./docs/runtime-testing.md
 4e65b8a752acc2b7721265a60719d90218ac249adac45ac1a1f3bccee81da53f  ./docs/sbom-evidence.md
 4966df40b202b78f7362223af1af962ecbf94383a02e6a6b4e3425fc3bb759e0  ./docs/sdk-iteration.md
@@ -78,7 +78,7 @@ cace538ea403754b70622bd3517098a26de5aa1f31a876d8c06930696abccc79  ./meta-qemu-ed
 619f150133bc436d8d6d4478257911d3b0993286c274966a05ce638f3297ec7c  ./meta-qemu-edu/recipes-kernel/qemu-edu-platform-driver/files/qemu,edu-platform.yaml
 5c907fff4699aa5392196eec4ac46071b5664828e5f10f1900a87fd77de2fbfc  ./meta-qemu-edu/recipes-kernel/qemu-edu-platform-driver/files/qemu_edu_platform.c
 51441a2b6cffe1979032cefe95fba9c956f2b11b0bcac69a2d5177ed8d48674f  ./meta-qemu-edu/recipes-kernel/qemu-edu-platform-driver/qemu-edu-platform-driver_1.0.bb
-e1572c3b13501857964a12f66fd031eea6cb4e0310abc49cd87d7ce7f9f39a0d  ./meta-qemu-edu/recipes-support/qemu-edu-platform-tools/files/qemu-edu-platform-test
+fedc1c3d676ecbc7b23dd98abf04878377bb3f654cba578cd8bf164bbf09337c  ./meta-qemu-edu/recipes-support/qemu-edu-platform-tools/files/qemu-edu-platform-test
 463ee353adc0da0084dbd629820a9eeadf30aed177c7a605834b55c4c65bbc92  ./meta-qemu-edu/recipes-support/qemu-edu-platform-tools/qemu-edu-platform-tools_1.0.bb
 cdd5233ea9ead6c7f67dff85b2649b0ade0169a34608ea87e09749dd5b5f2932  ./meta-qemu-edu/recipes-support/qemu-edu-sdk-sample/files/qemu-edu-sdk-sample.c
 38bb02f4c93ed81f900f46806c31ef43646611f21b66712121912ef1e12fff85  ./meta-qemu-edu/recipes-support/qemu-edu-sdk-sample/qemu-edu-sdk-sample_1.0.bb
@@ -126,6 +126,7 @@ bce1b86639acfc2f298868f760aee24b833a26282f034d83cc846ceeba7245ad  ./tests/test_d
 12c20b0cf8da7445b4939ca6c687b9972fbdb11e402577a07b3ab6d9c5f6f6d3  ./tests/test_guest_diagnostic.py
 5ffd7eda7ff0ebd00405ce84c7451c473b42533647490c744da2a6f6c911f47a  ./tests/test_lab_config.py
 8f1c4b25536c58db120539ef1299afa99e2ec4453d64789314539b607eaf2570  ./tests/test_platform_contract.py
+ee8a2fcc2eea7fd4223d41078e72479bc29a532b86726a4438e7260389a2688d  ./tests/test_platform_exercise.py
 4f04e2fcb487a446f903c2c47c131d54eec8b38da707b6760d50d2089c3dc8ec  ./tests/test_platform_runtime_evidence.py
 8085b8f8c5973e872b0108d084e2f161f49b65640eb4ec24d17531a3aac0a6b7  ./tests/test_qemu_security.py
 f3360637ecb4e5e1ed721f7453374d0be7fe7d82b8a3c6b557bb5ab54a44ca73  ./tests/test_repository_trust.py
