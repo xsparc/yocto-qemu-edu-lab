@@ -38,7 +38,7 @@ class PlatformExercise(unittest.TestCase):
 if [ "$1" = "$DEV/scratch" ]; then
     value=$(/bin/cat "$1")
     echo "$value" >> "$DEV/observed"
-    if [ "$value" = "$FAULT" ]; then echo 0x00000001; exit 0; fi
+    if [ -n "$FAULT" ] && [ "$value" = "$FAULT" ]; then echo 0x00000001; exit 0; fi
     if [ "$FAULT" = restore ] && [ "$value" = 0xdeadbeef ] && [ "$(wc -l < "$DEV/observed")" -gt 1 ]; then exit 1; fi
 fi
 exec /bin/cat "$1"
