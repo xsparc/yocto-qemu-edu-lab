@@ -3,7 +3,7 @@
 
 schema_version = 1
 task_id_prefix = "A"
-updated_on = "2026-12-09"
+updated_on = "2026-12-12"
 
 [[tasks]]
 id = "A000"
@@ -659,7 +659,7 @@ blocked_reason = "Owner decision needed to authorize the documented live-setting
 
 [[tasks]]
 id = "A011"
-status = "In Progress"
+status = "Blocked"
 milestone = "M9.1"
 title = "Make the PCI guest diagnostic assert its observed results"
 outcome = "Learners receive a failing exit when device readbacks or IRQ completion contradict the documented PCI contract."
@@ -674,4 +674,24 @@ reviews_required = ["quality", "guest-interface", "licensing", "documentation", 
 reviews_completed = []
 validation_evidence = ["The complete Windows-visible suite ran 370 tests successfully with 44 expected POSIX/platform skips, including the nine new actual-shell fixtures reserved for native POSIX execution. The partial clone was fully hydrated to satisfy the existing fail-closed Git contract; no verifier was weakened.", "Source-lock, lab, workflow, CI, repository-trust, QEMU static and diagnostics-lock validators passed. Shell syntax, checksum-verified Windows ShellCheck 0.11.0 and actionlint 1.7.12 passed. The new Python test passed Ruff lint/format and mypy body checks.", "All four Draft 2020-12 schema oracles passed using the six locked package versions on Windows. This supplemental run is distinct from the exact Linux wheel-digest and container licensing jobs in hosted CI. Hosted gates, native POSIX execution and independent final review remain open at this source handoff."]
 review_evidence = []
-result = "The bounded diagnostic repair is implemented for Draft PR review. Local supported-platform checks pass; hosted verification, independent final review and any fresh full QEMU qualification remain distinct gates. No new image/runtime artifact is claimed."
+result = "Merged in PR19. Fast checks 48334175014 and metadata 48334174966 passed. Independent review evidence is still missing."
+blocked_reason = "Independent final review was not recorded. Do not infer qualification from merge."
+
+[[tasks]]
+id = "A012"
+status = "In Progress"
+milestone = "M9.2"
+title = "Reversible ARM64 scratch-register exercise"
+outcome = "Learners can test the register without losing its previous value on a successful run."
+scope = ["Four-pattern readback, restoration, status and polling errors, POSIX regressions"]
+non_scope = ["No kernel or ABI change, real hardware or new full image qualification"]
+acceptance_criteria = ["Observe every pattern and restoration, fail on incorrect readback or failed restoration, and reject invalid device state before writes."]
+dependencies = ["A005"]
+risks = ["Concurrent writers or device removal can prevent restoration."]
+validation = ["Host suite, shell integration, static and metadata checks"]
+approval = "The owner authorized an independent verified advancement and draft on 2026-12-12."
+reviews_required = ["independent-diff"]
+reviews_completed = []
+validation_evidence = ["See tests/test_platform_exercise.py and the associated pull request for observed host and CI results."]
+review_evidence = []
+result = "Implementation available for review. Full guest qualification remains separate."

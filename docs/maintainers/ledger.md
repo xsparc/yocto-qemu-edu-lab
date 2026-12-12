@@ -20,4 +20,5 @@ SPDX-License-Identifier: MIT
 | A008 | M7 | Done | SPDX 3 image-composition evidence | A006 | Squash-merged through pull request #12 as `00ad952` |
 | A009 | M8 | Done | Isolated direct-eSDK application iteration | A008 | Squash-merged through pull request #14 as `4dd8c79` |
 | A010 | M9 | Blocked | Source merged in PR17; live settings still differ from policy | A009 | Separately authorize the documented settings transaction or revise policy |
-| A011 | M9.1 | In Progress | Assert actual PCI diagnostic readbacks and interrupt completion | A009 | Native shell regression, hosted metadata and independent review |
+| A011 | M9.1 | Blocked | Assert actual PCI diagnostic readbacks and interrupt completion | A009 | Merged in PR19, awaiting independent review evidence |
+| A012 | M9.2 | In Progress | Reversible ARM64 scratch exercise | A005 | Shell regressions and review |
