@@ -3,7 +3,7 @@
 
 schema_version = 1
 task_id_prefix = "A"
-updated_on = "2026-12-09"
+updated_on = "2026-12-13"
 
 [[tasks]]
 id = "A000"
@@ -659,7 +659,7 @@ blocked_reason = "Owner decision needed to authorize the documented live-setting
 
 [[tasks]]
 id = "A011"
-status = "In Progress"
+status = "Blocked"
 milestone = "M9.1"
 title = "Make the PCI guest diagnostic assert its observed results"
 outcome = "Learners receive a failing exit when device readbacks or IRQ completion contradict the documented PCI contract."
@@ -674,4 +674,24 @@ reviews_required = ["quality", "guest-interface", "licensing", "documentation", 
 reviews_completed = []
 validation_evidence = ["The complete Windows-visible suite ran 370 tests successfully with 44 expected POSIX/platform skips, including the nine new actual-shell fixtures reserved for native POSIX execution. The partial clone was fully hydrated to satisfy the existing fail-closed Git contract; no verifier was weakened.", "Source-lock, lab, workflow, CI, repository-trust, QEMU static and diagnostics-lock validators passed. Shell syntax, checksum-verified Windows ShellCheck 0.11.0 and actionlint 1.7.12 passed. The new Python test passed Ruff lint/format and mypy body checks.", "All four Draft 2020-12 schema oracles passed using the six locked package versions on Windows. This supplemental run is distinct from the exact Linux wheel-digest and container licensing jobs in hosted CI. Hosted gates, native POSIX execution and independent final review remain open at this source handoff."]
 review_evidence = []
-result = "The bounded diagnostic repair is implemented for Draft PR review. Local supported-platform checks pass; hosted verification, independent final review and any fresh full QEMU qualification remain distinct gates. No new image/runtime artifact is claimed."
+result = "Merged in PR19. Fast checks 48334175014 and metadata 48334174966 passed. Independent review evidence is still missing."
+blocked_reason = "Independent final review was not recorded. Do not infer qualification from merge."
+
+[[tasks]]
+id = "A013"
+status = "In Progress"
+milestone = "M9.3"
+title = "Make PCI IRQ accounting continuous across guest diagnostic stages"
+outcome = "Refuse insufficient headroom before writes and stop on unexpected inter-stage interrupts."
+scope = ["PCI diagnostic, guest shell fixtures, teaching notes"]
+non_scope = ["No ARM64 scratch changes, kernel ABI changes or live settings"]
+acceptance_criteria = ["The last valid four-interrupt window passes and partial windows fail before writes. Interference blocks the next operation."]
+dependencies = ["A009"]
+risks = ["The client does not own an exclusive kernel lock."]
+validation = ["Host checks, modeled sysfs fixtures, shell lint, metadata CI"]
+approval = "The owner requested an independent milestone and draft on 2026-12-13."
+reviews_required = ["independent-diff"]
+reviews_completed = []
+validation_evidence = ["See tests/test_guest_diagnostic.py and the associated draft for the current host and CI evidence."]
+review_evidence = []
+result = "Ready for review. A fresh image run remains outside this source-level evidence."

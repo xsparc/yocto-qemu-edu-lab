@@ -122,6 +122,30 @@ esac
         }.items():
             self.assertEqual((self.device / name).read_text(), value + "\n")
 
+    def test_last_complete_irq_window_succeeds(self) -> None:
+        start = 2147483643
+        self.value("irq_count", "\n".join(str(start + i) for i in (0, 1, 1, 2, 2, 4)))
+        result = self.run_guest()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("interrupts after: 2147483647", result.stdout)
+
+    def test_insufficient_or_ambiguous_budget_refuses_all_writes(self) -> None:
+        for value in ("2147483644", "2147483647", "2147483648", "08", "-1", "0" * 80):
+            with self.subTest(value=value):
+                self.value("irq_count", value)
+                self.assert_failed(self.run_guest())
+                for name in ("liveness", "trigger_irq", "factorial", "dma_roundtrip"):
+                    self.assertEqual((self.device / name).read_text(), "untouched\n")
+
+    def test_foreign_interrupt_stops_before_next_operation(self) -> None:
+        self.value("irq_count", "0\n1\n2\n3\n3\n5")
+        self.assert_failed(self.run_guest())
+        self.assertEqual((self.device / "factorial").read_text(), "untouched\n")
+        self.value("irq_count", "0\n1\n1\n2\n4\n6")
+        self.value("last_irq_status", "0x00000400\n0x00000001\n0x00000100")
+        self.assert_failed(self.run_guest())
+        self.assertEqual((self.device / "dma_roundtrip").read_text(), "untouched\n")
+
     def test_intx_is_an_admitted_resolved_mode(self) -> None:
         self.value("interrupt_mode", "intx")
         self.assertEqual(self.run_guest().returncode, 0)

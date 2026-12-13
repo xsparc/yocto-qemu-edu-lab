@@ -493,3 +493,12 @@ make check
 Fast checks do not replace Linux source/metadata validation, a full image build,
 or QEMU runtime gates. [`docs/ci.md`](docs/ci.md) defines those evidence tiers;
 [`docs/versioning.md`](docs/versioning.md) defines SemVer and Yocto compatibility.
+
+## PCI diagnostic interrupt budget
+
+Run `qemu-edu-test` with exclusive access to the PCI teaching device. The
+diagnostic requires room for four interrupts before writing any register.
+A start count of 2147483643 is the last valid window. If the counter needs
+a fresh binding, restart the isolated lab. If the count changes between
+stages, stop other clients before retrying. Prior completed operations may
+have changed the model. This check cannot lock out another user.
