@@ -80,6 +80,9 @@ exec /bin/cat "$1"
         self.assertNotEqual(result.returncode, 0)
         self.assertNotIn("0x55555555", (self.dev / "observed").read_text())
         self.assertEqual(self.scratch.read_text(), "0xdeadbeef\n")
+        retry = self.guest("exercise")
+        self.assertEqual(retry.returncode, 0, retry.stderr)
+        self.assertEqual(self.scratch.read_text(), "0xdeadbeef\n")
 
     def test_restore_failure_never_reports_success(self) -> None:
         result = self.guest("exercise", fault="restore")

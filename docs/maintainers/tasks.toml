@@ -3,7 +3,7 @@
 
 schema_version = 1
 task_id_prefix = "A"
-updated_on = "2026-12-12"
+updated_on = "2026-12-15"
 
 [[tasks]]
 id = "A000"
@@ -695,3 +695,23 @@ reviews_completed = []
 validation_evidence = ["See tests/test_platform_exercise.py and the associated pull request for observed host and CI results."]
 review_evidence = []
 result = "Implementation available for review. Full guest qualification remains separate."
+
+[[tasks]]
+id = "A013"
+status = "Blocked"
+blocked_reason = "Merged in PR21. Independent review evidence is still outstanding."
+milestone = "M9.3"
+title = "Make PCI IRQ accounting continuous across guest diagnostic stages"
+outcome = "Refuse insufficient headroom before writes and stop on unexpected inter-stage interrupts."
+scope = ["PCI diagnostic, guest shell fixtures, teaching notes"]
+non_scope = ["No ARM64 scratch changes, kernel ABI changes or live settings"]
+acceptance_criteria = ["The last valid four-interrupt window passes and partial windows fail before writes. Interference blocks the next operation."]
+dependencies = ["A009"]
+risks = ["The client does not own an exclusive kernel lock."]
+validation = ["Host checks, modeled sysfs fixtures, shell lint, metadata CI"]
+approval = "The owner requested an independent milestone and draft on 2026-12-13."
+reviews_required = ["independent-diff"]
+reviews_completed = []
+validation_evidence = ["See tests/test_guest_diagnostic.py and the associated draft for the current host and CI evidence."]
+review_evidence = []
+result = "Ready for review. A fresh image run remains outside this source-level evidence."

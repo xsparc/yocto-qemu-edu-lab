@@ -377,3 +377,9 @@ The manual exercise owns only the scratch register for one exclusive run.
 Check the original value before installing an exit handler. Require verified
 restoration before success. A destructive, write-only probe would obscure
 the distinction between testing and changing the learner's state.
+
+## D-023 — Check a complete PCI interrupt window
+
+Four expected interrupts must fit before the first write. Require each
+subsequent baseline to equal the preceding completion count. Independently
+sampling each stage could accept unrelated interrupts between stages.

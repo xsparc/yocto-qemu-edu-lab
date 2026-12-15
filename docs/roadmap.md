@@ -537,3 +537,8 @@ These are horizons, not commitments or approved tasks.
 
 A012 adds a repeatable four-pattern exercise with restoration checks.
 Host fixtures cover failure recovery. Full guest qualification remains separate.
+
+## M9.3 — Continuous PCI interrupt accounting
+
+A013 tests boundary values and rejects interference in the packaged PCI diagnostic.
+The modeled device exercises shell logic. Full guest qualification remains separate.

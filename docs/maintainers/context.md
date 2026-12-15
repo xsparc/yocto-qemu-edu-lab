@@ -5,11 +5,11 @@ SPDX-License-Identifier: MIT
 
 # Project context
 
-## Current work, 2026-12-12
+## Current work, 2026-12-15
 
-A012 adds an ARM64 exercise with verified restoration under exclusive access.
-A011 merged through PR19 with green hosted checks. Its independent review record
-remains outstanding. No new image or board evidence is claimed.
+A012 exercises and restores ARM64 scratch state under exclusive access.
+The PCI interrupt budget changes in A013 merged in PR21. Independent review
+of A011 remains outstanding. No fresh image qualification is claimed.
 
 ## Historical sweep, 2026-12-09
 
