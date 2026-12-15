@@ -22,8 +22,9 @@ irq_count() {
     case "$count" in
         ''|*[!0-9]*) fail "invalid interrupt count" ;;
     esac
-    # Kernel atomic_t counts are signed 32-bit. Leave room for two DMA IRQs.
-    [ "${#count}" -le 10 ] && [ "$count" -le 2147483645 ] || fail "interrupt counter needs a fresh binding"
+    # Canonical decimal only, including values at the signed 32-bit limit.
+    case "$count" in 0?*) fail "noncanonical interrupt count" ;; esac
+    [ "${#count}" -le 10 ] && [ "$count" -le 2147483647 ] || fail "invalid interrupt count"
     printf '%s\n' "$count"
 }
 
@@ -74,6 +75,10 @@ expect "DMA mask" "$dma_mask" 28
 expect "DMA buffer" "$dma_buffer" 4096
 echo
 
+# Reserve headroom for one explicit, one factorial and two DMA interrupts.
+before=$(irq_count)
+[ "$before" -le 2147483643 ] || fail "interrupt counter needs a fresh binding"
+
 echo "== MMIO liveness/inversion test =="
 echo 0x12345678 > "$DEVICE/liveness"
 liveness=$(cat "$DEVICE/liveness")
@@ -82,7 +87,6 @@ printf '%s\n' "$liveness"
 echo
 
 echo "== Explicit interrupt test =="
-before=$(irq_count)
 printf 'interrupts before: %s\n' "$before"
 echo 0x400 > "$DEVICE/trigger_irq"
 expect_irqs explicit 1 0x00000400
@@ -90,6 +94,7 @@ echo
 
 echo "== Asynchronous factorial + interrupt =="
 before=$(irq_count)
+expect "counter before factorial" "$before" "$after"
 echo 5 > "$DEVICE/factorial"
 factorial=$(cat "$DEVICE/factorial")
 expect factorial "$factorial" '5! = 120'
@@ -103,6 +108,7 @@ cat "$DEVICE/dma_mask_bits"
 printf 'DMA buffer bytes: '
 cat "$DEVICE/dma_buffer_size"
 before=$(irq_count)
+expect "counter before DMA" "$before" "$after"
 echo 64 > "$DEVICE/dma_roundtrip"
 dma=$(cat "$DEVICE/dma_roundtrip")
 expect DMA "$dma" 'length=64 result=passed'

@@ -370,3 +370,9 @@ SPDX-License-Identifier: MIT
 - Rollback: revert the focused command, tests and associated documentation.
   A failed run may already have issued earlier diagnostic writes; there is no
   transaction or automatic device-state rollback claim.
+
+## D-023 — Check a complete PCI interrupt window
+
+Four expected interrupts must fit before the first write. Require each
+subsequent baseline to equal the preceding completion count. Independently
+sampling each stage could accept unrelated interrupts between stages.

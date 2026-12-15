@@ -5,7 +5,13 @@ SPDX-License-Identifier: MIT
 
 # Project context
 
-## Current sweep, 2026-12-09
+## Current work, 2026-12-13
+
+A013 covers PCI interrupt headroom and interference. A012 in PR20 is the
+separate ARM64 exercise. A011 merged via PR19 with independent review
+evidence outstanding. No new full image qualification is claimed.
+
+## Historical sweep, 2026-12-09
 
 A011/M9.1 is the active bounded maintenance slice: make the existing PCI guest
 diagnostic fail on incorrect readbacks and IRQ completion. The owner authorized

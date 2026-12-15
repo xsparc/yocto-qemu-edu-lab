@@ -532,3 +532,8 @@ Potential work after evidence from M0–M9:
 - community-contributed labs that pass the same compatibility and license gates.
 
 These are horizons, not commitments or approved tasks.
+
+## M9.3 — Continuous PCI interrupt accounting
+
+A013 tests boundary values and rejects interference in the packaged PCI diagnostic.
+The modeled device exercises shell logic. Full guest qualification remains separate.
