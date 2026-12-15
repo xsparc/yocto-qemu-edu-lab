@@ -5,11 +5,11 @@ SPDX-License-Identifier: MIT
 
 # Project context
 
-## Current work, 2026-12-13
+## Current work, 2026-12-15
 
-A013 covers PCI interrupt headroom and interference. A012 in PR20 is the
-separate ARM64 exercise. A011 merged via PR19 with independent review
-evidence outstanding. No new full image qualification is claimed.
+A012 exercises and restores ARM64 scratch state under exclusive access.
+The PCI interrupt budget changes in A013 merged in PR21. Independent review
+of A011 remains outstanding. No fresh image qualification is claimed.
 
 ## Historical sweep, 2026-12-09
 

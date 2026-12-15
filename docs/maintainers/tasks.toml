@@ -3,7 +3,7 @@
 
 schema_version = 1
 task_id_prefix = "A"
-updated_on = "2026-12-13"
+updated_on = "2026-12-15"
 
 [[tasks]]
 id = "A000"
@@ -678,8 +678,28 @@ result = "Merged in PR19. Fast checks 48334175014 and metadata 48334174966 passe
 blocked_reason = "Independent final review was not recorded. Do not infer qualification from merge."
 
 [[tasks]]
-id = "A013"
+id = "A012"
 status = "In Progress"
+milestone = "M9.2"
+title = "Reversible ARM64 scratch-register exercise"
+outcome = "Learners can test the register without losing its previous value on a successful run."
+scope = ["Four-pattern readback, restoration, status and polling errors, POSIX regressions"]
+non_scope = ["No kernel or ABI change, real hardware or new full image qualification"]
+acceptance_criteria = ["Observe every pattern and restoration, fail on incorrect readback or failed restoration, and reject invalid device state before writes."]
+dependencies = ["A005"]
+risks = ["Concurrent writers or device removal can prevent restoration."]
+validation = ["Host suite, shell integration, static and metadata checks"]
+approval = "The owner authorized an independent verified advancement and draft on 2026-12-12."
+reviews_required = ["independent-diff"]
+reviews_completed = []
+validation_evidence = ["See tests/test_platform_exercise.py and the associated pull request for observed host and CI results."]
+review_evidence = []
+result = "Implementation available for review. Full guest qualification remains separate."
+
+[[tasks]]
+id = "A013"
+status = "Blocked"
+blocked_reason = "Merged in PR21. Independent review evidence is still outstanding."
 milestone = "M9.3"
 title = "Make PCI IRQ accounting continuous across guest diagnostic stages"
 outcome = "Refuse insufficient headroom before writes and stop on unexpected inter-stage interrupts."
