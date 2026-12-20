@@ -502,3 +502,9 @@ A start count of 2147483643 is the last valid window. If the counter needs
 a fresh binding, restart the isolated lab. If the count changes between
 stages, stop other clients before retrying. Prior completed operations may
 have changed the model. This check cannot lock out another user.
+
+### ARM64 scratch-register exercise
+
+Inside the ARM64 guest, run `qemu-edu-platform-test exercise` as root on a quiet
+device. It verifies four bit patterns and restores the original register value.
+See [guest-interface.md](docs/guest-interface.md) for failure and recovery limits.

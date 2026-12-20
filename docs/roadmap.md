@@ -533,6 +533,11 @@ Potential work after evidence from M0–M9:
 
 These are horizons, not commitments or approved tasks.
 
+## M9.2 — Reversible ARM64 register exercise
+
+A012 adds a repeatable four-pattern exercise with restoration checks.
+Host fixtures cover failure recovery. Full guest qualification remains separate.
+
 ## M9.3 — Continuous PCI interrupt accounting
 
 A013 tests boundary values and rejects interference in the packaged PCI diagnostic.

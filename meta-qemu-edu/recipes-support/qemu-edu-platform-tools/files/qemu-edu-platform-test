@@ -22,12 +22,25 @@ find_device() {
 }
 
 usage() {
-    echo "usage: qemu-edu-platform-test identify|status|scratch VALUE|raise MASK" >&2
+    echo "usage: qemu-edu-platform-test identify|status|scratch VALUE|raise MASK|exercise" >&2
     exit 2
 }
 
 [ "$#" -ge 1 ] || usage
 device=$(find_device)
+read_count() {
+    count=$(cat "$device/interrupt_count") || return 1
+    case "$count" in ''|*[!0-9]*) return 1 ;; esac
+    [ "${#count}" -le 10 ] && [ "$count" -le 2147483647 ] || return 1
+    printf '%s\n' "$count"
+}
+
+restore() {
+    printf '%s\n' "$saved" > "$device/scratch" || return 1
+    restored=$(cat "$device/scratch") || return 1
+    [ "$restored" = "$saved" ]
+}
+
 command=$1
 shift
 
@@ -38,9 +51,33 @@ case "$command" in
         ;;
     status)
         [ "$#" -eq 0 ] || usage
-        printf 'interrupt_count=%s\n' "$(cat "$device/interrupt_count")"
-        printf 'last_irq_status=%s\n' "$(cat "$device/last_irq_status")"
-        printf 'scratch=%s\n' "$(cat "$device/scratch")"
+        current=$(read_count)
+        status=$(cat "$device/last_irq_status")
+        scratch=$(cat "$device/scratch")
+        printf 'interrupt_count=%s\nlast_irq_status=%s\nscratch=%s\n' "$current" "$status" "$scratch"
+        ;;
+    exercise)
+        [ "$#" -eq 0 ] || usage
+        identity=$(cat "$device/identification")
+        [ "$identity" = 0x0100a64e ] || exit 1
+        saved=$(cat "$device/scratch")
+        case "$saved" in
+            0x????????) case "${saved#0x}" in *[!0-9a-f]*) exit 1 ;; esac ;;
+            *) exit 1 ;;
+        esac
+        trap 'restore || { echo "scratch restore failed" >&2; exit 1; }' EXIT
+        trap 'exit 1' HUP INT TERM
+        for pattern in 0x00000000 0xffffffff 0xaaaaaaaa 0x55555555; do
+            printf '%s\n' "$pattern" > "$device/scratch"
+            actual=$(cat "$device/scratch")
+            [ "$actual" = "$pattern" ] || {
+                echo "scratch mismatch for $pattern" >&2
+                exit 1
+            }
+        done
+        restore || { echo "scratch restore failed" >&2; exit 1; }
+        trap - EXIT HUP INT TERM
+        echo "four scratch patterns verified and original value restored"
         ;;
     scratch)
         [ "$#" -eq 1 ] || usage
@@ -49,10 +86,13 @@ case "$command" in
         ;;
     raise)
         [ "$#" -eq 1 ] || usage
-        before=$(cat "$device/interrupt_count")
+        before=$(read_count)
+        [ "$before" -lt 2147483647 ] || exit 1
         printf '%s\n' "$1" > "$device/raise_irq"
         attempts=0
-        while [ "$(cat "$device/interrupt_count")" -le "$before" ]; do
+        while :; do
+            current=$(read_count)
+            [ "$current" -le "$before" ] || break
             attempts=$((attempts + 1))
             [ "$attempts" -lt 50 ] || {
                 echo "interrupt did not complete" >&2
