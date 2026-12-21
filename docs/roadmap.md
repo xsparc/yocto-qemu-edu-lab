@@ -542,3 +542,8 @@ Host fixtures cover failure recovery. Full guest qualification remains separate.
 
 A013 tests boundary values and rejects interference in the packaged PCI diagnostic.
 The modeled device exercises shell logic. Full guest qualification remains separate.
+
+## M9.4 — ARM64 interrupt readback
+
+A014 requires a single observed increment and the requested mask on the
+bound ARM64 device. Exercise malformed values and competing interrupts.
