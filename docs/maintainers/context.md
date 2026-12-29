@@ -5,7 +5,12 @@ SPDX-License-Identifier: MIT
 
 # Project context
 
-## Current work, 2026-12-15
+## Current work, 2026-12-21
+
+A014 checks ARM64 interrupt completion and mask agreement. A012 merged
+in PR20. Independent review evidence for A011–A013 remains outstanding.
+
+## Historical sweep, 2026-12-15
 
 A012 exercises and restores ARM64 scratch state under exclusive access.
 The PCI interrupt budget changes in A013 merged in PR21. Independent review

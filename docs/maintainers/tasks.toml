@@ -679,7 +679,8 @@ blocked_reason = "Independent final review was not recorded. Do not infer qualif
 
 [[tasks]]
 id = "A012"
-status = "In Progress"
+status = "Blocked"
+blocked_reason = "Merged in PR20. Independent review evidence is still outstanding."
 milestone = "M9.2"
 title = "Reversible ARM64 scratch-register exercise"
 outcome = "Learners can test the register without losing its previous value on a successful run."
@@ -715,3 +716,22 @@ reviews_completed = []
 validation_evidence = ["See tests/test_guest_diagnostic.py and the associated draft for the current host and CI evidence."]
 review_evidence = []
 result = "Ready for review. A fresh image run remains outside this source-level evidence."
+
+[[tasks]]
+id = "A014"
+status = "In Progress"
+milestone = "M9.4"
+title = "Verify ARM64 platform interrupt completion"
+outcome = "Reject unrelated counter advances and mismatched masks."
+scope = ["ARM64 shell diagnostic, modeled platform bus, guest instructions"]
+non_scope = ["No new driver ABI, fresh image qualification or live policy changes"]
+acceptance_criteria = ["Require identity and mask validation before writing and one stable increment with exact status before printing success."]
+dependencies = ["A005"]
+risks = ["The caller must ensure exclusive access to the device."]
+validation = ["Host suite, modeled shell interactions, ShellCheck and metadata CI"]
+approval = "The owner authorized a bounded advancement and draft on 2026-12-21."
+reviews_required = ["independent-diff"]
+reviews_completed = []
+validation_evidence = ["See tests/test_platform_exercise.py and the associated draft for observed results."]
+review_evidence = []
+result = "Source ready for review. Guest image qualification remains separate."

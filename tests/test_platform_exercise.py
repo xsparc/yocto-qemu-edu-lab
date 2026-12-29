@@ -35,6 +35,14 @@ class PlatformExercise(unittest.TestCase):
         )
         reader = self.root / "cat"
         reader.write_text("""#!/bin/sh
+if [ "$1" = "$DEV/interrupt_count" ] && [ -f "$DEV/raise_irq" ]; then
+    if [ "$FAULT" = race ]; then
+        if [ -e "$DEV/polled" ]; then echo 5; else touch "$DEV/polled"; echo 4; fi
+    else
+        echo "$FAULT"
+    fi
+    exit 0
+fi
 if [ "$1" = "$DEV/scratch" ]; then
     value=$(/bin/cat "$1")
     echo "$value" >> "$DEV/observed"
@@ -111,3 +119,42 @@ exec /bin/cat "$1"
             (self.dev / "interrupt_count").write_text(count)
             self.assertNotEqual(self.guest("raise", "1").returncode, 0)
             self.assertFalse((self.dev / "raise_irq").exists())
+
+    def test_raise_verifies_requested_mask(self) -> None:
+        (self.dev / "interrupt_count").write_text("3\n")
+        target = self.dev / "raise_irq"
+        for mask, status in (
+            ("+10", "0x0000000a"),
+            ("010", "0x00000008"),
+            ("0xFFFFFFFF", "0xffffffff"),
+        ):
+            with self.subTest(mask=mask):
+                target.unlink(missing_ok=True)
+                (self.dev / "last_irq_status").write_text(status)
+                result = self.guest("raise", mask, fault="4")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(target.read_text(), status + "\n")
+                self.assertEqual(result.stdout, status + "\n")
+
+    def test_raise_rejects_invalid_inputs_before_writing(self) -> None:
+        (self.dev / "interrupt_count").write_text("3\n")
+        for mask in ("0", "-1", "0x100000000", "1a", "08", "", "++1"):
+            with self.subTest(mask=mask):
+                self.assertEqual(self.guest("raise", mask).returncode, 2)
+                self.assertFalse((self.dev / "raise_irq").exists())
+        (self.dev / "identification").write_text("0x00000000")
+        self.assertEqual(self.guest("raise", "1").returncode, 1)
+        self.assertFalse((self.dev / "raise_irq").exists())
+
+    def test_raise_rejects_interference_and_wrong_status(self) -> None:
+        (self.dev / "interrupt_count").write_text("3\n")
+        for fault in ("2", "5", "race", "invalid", "4"):
+            with self.subTest(fault=fault):
+                target = self.dev / "raise_irq"
+                target.unlink(missing_ok=True)
+                status = "0x00000002" if fault == "4" else "0x00000001"
+                (self.dev / "last_irq_status").write_text(status)
+                result = self.guest("raise", "1", fault=fault)
+                self.assertTrue(target.exists())
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")

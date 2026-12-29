@@ -197,6 +197,15 @@ unload cleanup, module rebind, and a known-good interrupt after recovery.
 manual interface. It discovers the single bound device and uses only these
 sysfs files; it does not map `/dev/mem`, `resource0`, or another raw address.
 
+### Interrupt readback
+
+With exclusive device access, run `qemu-edu-platform-test raise 0xA`.
+The client validates identity and a nonzero base-0 mask before writing
+canonical hexadecimal. Success prints `0x0000000a` only after one counter
+increment and a matching status between two stable counter reads. A mismatch
+or timeout can follow a completed write. Inspect `status` before retrying.
+Concurrent writers cannot be uniquely identified by these attributes.
+
 ### Scratch-register exercise
 
 Run `qemu-edu-platform-test exercise` with exclusive use of the ARM64 device.

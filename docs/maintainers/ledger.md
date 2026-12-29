@@ -21,5 +21,6 @@ SPDX-License-Identifier: MIT
 | A009 | M8 | Done | Isolated direct-eSDK application iteration | A008 | Squash-merged through pull request #14 as `4dd8c79` |
 | A010 | M9 | Blocked | Source merged in PR17; live settings still differ from policy | A009 | Separately authorize the documented settings transaction or revise policy |
 | A011 | M9.1 | Blocked | Assert actual PCI diagnostic readbacks and interrupt completion | A009 | Merged in PR19, awaiting independent review evidence |
-| A012 | M9.2 | In Progress | Reversible ARM64 scratch exercise | A005 | Shell regressions and review |
+| A012 | M9.2 | Blocked | Reversible ARM64 scratch exercise | A005 | Merged in PR20, awaiting independent review evidence |
 | A013 | M9.3 | Blocked | Continuous PCI interrupt accounting | A009 | Merged in PR21, awaiting independent review evidence |
+| A014 | M9.4 | In Progress | ARM64 IRQ mask and counter agreement | A005 | Shell regressions and review |
