@@ -719,7 +719,8 @@ result = "Ready for review. A fresh image run remains outside this source-level 
 
 [[tasks]]
 id = "A014"
-status = "In Progress"
+status = "Blocked"
+blocked_reason = "Merged in PR22. Independent review evidence is still outstanding."
 milestone = "M9.4"
 title = "Verify ARM64 platform interrupt completion"
 outcome = "Reject unrelated counter advances and mismatched masks."
@@ -735,3 +736,22 @@ reviews_completed = []
 validation_evidence = ["See tests/test_platform_exercise.py and the associated draft for observed results."]
 review_evidence = []
 result = "Source ready for review. Guest image qualification remains separate."
+
+[[tasks]]
+id = "A015"
+status = "In Progress"
+milestone = "M9.5"
+title = "Exercise each scratch bit with complementary backgrounds"
+outcome = "Expose coupled bit positions in the modeled device."
+scope = ["ARM64 shell exercise, readback and restoration fixtures"]
+non_scope = ["No ABI or driver change, new guest image or physical qualification"]
+acceptance_criteria = ["Observe all 64 patterns, stop on mismatch, and verify restoration."]
+dependencies = ["A005"]
+risks = ["Exclusive access is required and device removal may prevent restoration."]
+validation = ["Actual shell on modeled sysfs, ShellCheck, checksums and metadata CI"]
+approval = "The owner authorized the December 30 portfolio implementation and draft."
+reviews_required = ["independent-diff"]
+reviews_completed = []
+validation_evidence = ["See tests/test_platform_exercise.py and the associated draft for observed results."]
+review_evidence = []
+result = "Implementation for review. Guest image qualification remains separate."
