@@ -5,7 +5,12 @@ SPDX-License-Identifier: MIT
 
 # Project context
 
-## Current work, 2026-12-21
+## Current work, 2026-12-30
+
+A015 exercises all scratch bit positions under exclusive guest access.
+A014 merged in PR22 and still needs separate independent review evidence.
+
+## Historical sweep, 2026-12-21
 
 A014 checks ARM64 interrupt completion and mask agreement. A012 merged
 in PR20. Independent review evidence for A011–A013 remains outstanding.

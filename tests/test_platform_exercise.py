@@ -158,3 +158,24 @@ exec /bin/cat "$1"
                 self.assertTrue(target.exists())
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(result.stdout, "")
+
+    def test_walk_every_bit_and_inverse_with_restoration(self) -> None:
+        result = self.guest("walk")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        expected = ["0xdeadbeef"]
+        for index in range(32):
+            mask = 2**index
+            expected.extend([f"{mask:#010x}", f"{mask ^ 0xFFFFFFFF:#010x}"])
+        expected.extend(["0xdeadbeef"])
+        self.assertEqual((self.dev / "observed").read_text().splitlines(), expected)
+        self.assertEqual(self.scratch.read_text(), "0xdeadbeef\n")
+
+    def test_walk_high_bit_fault_restores_before_next_write(self) -> None:
+        self.assertEqual(self.guest("walk", "extra").returncode, 2)
+        self.assertFalse((self.dev / "observed").exists())
+        result = self.guest("walk", fault="0x80000000")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+        self.assertNotIn("0x7fffffff", (self.dev / "observed").read_text())
+        self.assertEqual(self.scratch.read_text(), "0xdeadbeef\n")
+        self.assertNotEqual(self.guest("walk", fault="restore").returncode, 0)

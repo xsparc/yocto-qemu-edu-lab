@@ -22,7 +22,7 @@ find_device() {
 }
 
 usage() {
-    echo "usage: qemu-edu-platform-test identify|status|scratch VALUE|raise MASK|exercise" >&2
+    echo "usage: qemu-edu-platform-test identify|status|scratch VALUE|raise MASK|exercise|walk" >&2
     exit 2
 }
 
@@ -56,7 +56,7 @@ case "$command" in
         scratch=$(cat "$device/scratch")
         printf 'interrupt_count=%s\nlast_irq_status=%s\nscratch=%s\n' "$current" "$status" "$scratch"
         ;;
-    exercise)
+    exercise|walk)
         [ "$#" -eq 0 ] || usage
         identity=$(cat "$device/identification")
         [ "$identity" = 0x0100a64e ] || exit 1
@@ -67,17 +67,34 @@ case "$command" in
         esac
         trap 'restore || { echo "scratch restore failed" >&2; exit 1; }' EXIT
         trap 'exit 1' HUP INT TERM
-        for pattern in 0x00000000 0xffffffff 0xaaaaaaaa 0x55555555; do
-            printf '%s\n' "$pattern" > "$device/scratch"
+        check_pattern() {
+            printf '%s\n' "$1" > "$device/scratch"
             actual=$(cat "$device/scratch")
-            [ "$actual" = "$pattern" ] || {
-                echo "scratch mismatch for $pattern" >&2
+            [ "$actual" = "$1" ] || {
+                echo "scratch mismatch for $1" >&2
                 exit 1
             }
-        done
+        }
+        if [ "$command" = walk ]; then
+            bit=0
+            while [ "$bit" -lt 32 ]; do
+                single=$((1 << bit))
+                high=$(printf '0x%08x' "$single")
+                low=$(printf '0x%08x' "$((4294967295 - single))")
+                check_pattern "$high"
+                check_pattern "$low"
+                bit=$((bit + 1))
+            done
+            count_label=64
+        else
+            for pattern in 0x00000000 0xffffffff 0xaaaaaaaa 0x55555555; do
+                check_pattern "$pattern"
+            done
+            count_label=four
+        fi
         restore || { echo "scratch restore failed" >&2; exit 1; }
         trap - EXIT HUP INT TERM
-        echo "four scratch patterns verified and original value restored"
+        echo "$count_label scratch patterns verified and original value restored"
         ;;
     scratch)
         [ "$#" -eq 1 ] || usage

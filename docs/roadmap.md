@@ -547,3 +547,8 @@ The modeled device exercises shell logic. Full guest qualification remains separ
 
 A014 requires a single observed increment and the requested mask on the
 bound ARM64 device. Exercise malformed values and competing interrupts.
+
+## M9.5 — Walking-bit register exercise
+
+A015 separates bit positions that share the alternating patterns in A012.
+Observe every high and low position and verify restoration on interruption.
